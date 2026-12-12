@@ -1,0 +1,14 @@
+{
+  "name": "节奏",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "description": "专注与休息计时，支持时长预设和会话记录。",
+  "author": "AstroBox Demo",
+  "website": "",
+  "api_level": 5,
+  "wasi_version": 0,
+  "runtime": "javascript",
+  "entry": "backend.mjs",
+  "web_entry": "index.html",
+  "permissions": []
+}

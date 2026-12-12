@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>节奏</title>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="rhythm"></div>
+
+  <template id="timer-template">
+    <div class="workspace">
+      <section class="clock" aria-label="专注与休息计时">
+        <div class="clock-heading">
+          <span id="active-mode" class="active-mode">专注</span>
+          <span class="clock-status" id="clock-status" role="status"><span class="status-dot"></span><span id="phase">就绪</span></span>
+        </div>
+        <div class="clock-center">
+          <time id="clock-value" class="digits" aria-label="剩余时间">25:00</time>
+        </div>
+        <div class="clock-actions">
+          <button id="clock-start" class="primary" type="button" disabled>开始专注</button>
+          <button id="clock-reset" class="plain" type="button" title="重置计时" aria-label="重置计时" disabled>↻</button>
+        </div>
+      </section>
+      <aside class="presets" aria-label="计时方案">
+        <h2>计时方案</h2>
+        <div id="preset-list" class="preset-list"></div>
+        <button id="settings-link" class="settings-link" type="button" disabled>计时设置<span aria-hidden="true">›</span></button>
+      </aside>
+      <p id="timer-error" class="notice" role="status" hidden></p>
+    </div>
+  </template>
+
+  <template id="settings-template">
+    <form class="form-panel">
+      <fieldset>
+        <legend>每段时长</legend>
+        <label>专注 <span><input type="number" name="focus" min="1" max="120" step="1" required> 分钟</span></label>
+        <label>短休 <span><input type="number" name="short" min="1" max="120" step="1" required> 分钟</span></label>
+        <label>长休 <span><input type="number" name="long" min="1" max="120" step="1" required> 分钟</span></label>
+      </fieldset>
+      <label class="switch-row">专注结束后自动开始短休 <input type="checkbox" role="switch" name="autoBreak"></label>
+      <div class="form-actions"><button type="submit" class="ab-v5-nav__button" data-variant="primary">保存</button></div>
+      <p class="notice" role="status" hidden></p>
+    </form>
+  </template>
+
+  <template id="history-template">
+    <section class="history-panel" aria-label="会话记录">
+      <div class="history-heading"><h2>本次会话</h2><span id="record-total"></span></div>
+      <p class="empty" id="history-empty">暂无完成记录</p>
+      <ol id="record-list"></ol>
+    </section>
+  </template>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "astrobox-v5-rhythm-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package": "astrobox-pack pack . --web web/index.html --out dist/rhythm.abp"
+  }
+}

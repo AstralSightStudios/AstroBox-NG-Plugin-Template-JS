@@ -25,6 +25,10 @@ git submodule update --remote --checkout wit
 
 导入 `.abp` 后点击 **Send echo**，检查网页同时收到响应和 `echo.received` 事件。内置运行时示例可额外执行 `npm test`。
 
+### 多页面示例
+
+[节奏](examples/rhythm) 使用内置 QuickJS-ng，展示专注计时、设置表单、会话记录、可配置的图标底栏和页面转场。进入该目录执行同样的安装、打包命令，产物为 `dist/rhythm.abp`。
+
 ## API v4 旧示例
 
 仓库根目录的 `src/plugin.js` 和 `scripts/build.mjs` 对应 API Level 4。
