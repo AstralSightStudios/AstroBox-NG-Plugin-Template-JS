@@ -1,0 +1,9 @@
+{
+  "name": "astrobox-v5-javascript-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package": "astrobox-pack pack . --web web/index.html --out dist/javascript.abp",
+    "test": "node --test"
+  }
+}

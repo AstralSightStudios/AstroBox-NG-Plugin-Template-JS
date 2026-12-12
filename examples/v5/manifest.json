@@ -1,0 +1,15 @@
+{
+  "name": "v5-javascript-echo",
+  "version": "0.1.0",
+  "description": "JavaScript request and event example",
+  "author": "AstroBox",
+  "website": "",
+  "icon": "icon.svg",
+  "api_level": 5,
+  "wasi_version": 0,
+  "runtime": "javascript",
+  "entry": "backend/main.mjs",
+  "web_entry": "web/index.html",
+  "permissions": [],
+  "additional_files": ["backend/echo.mjs"]
+}

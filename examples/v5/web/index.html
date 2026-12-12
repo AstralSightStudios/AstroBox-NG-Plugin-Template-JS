@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript echo</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="plugin"></div>
+  <template id="echo-page">
+    <div class="actions">
+      <button class="ab-v5-nav__button" data-variant="primary" id="send" type="button" disabled>Send echo</button>
+      <button class="ab-v5-nav__button" id="view-payload" type="button">View payload</button>
+    </div>
+    <dl>
+      <dt>Response</dt><dd><output id="response"></output></dd>
+      <dt>Event</dt><dd><output id="event"></output></dd>
+    </dl>
+  </template>
+  <template id="navigation-page">
+    <div class="actions">
+      <button class="ab-v5-nav__button" data-variant="primary" id="open-payload" type="button">Open payload</button>
+      <button class="ab-v5-nav__button" id="restart" type="button">Restart at Echo</button>
+    </div>
+  </template>
+  <template id="payload-page">
+    <pre id="payload"></pre>
+    <button class="ab-v5-nav__button" data-variant="primary" id="review" type="button">Review payload</button>
+  </template>
+  <template id="review-page">
+    <pre id="payload"></pre>
+    <button class="ab-v5-nav__button" id="switch-echo" type="button">Switch to Echo</button>
+  </template>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "v5-javascript-component-echo",
+  "icon": "",
+  "version": "0.1.0",
+  "description": "Echo using a bundled SpiderMonkey WebAssembly component.",
+  "author": "AstroBox",
+  "website": "",
+  "api_level": 5,
+  "wasi_version": 2,
+  "runtime": "component",
+  "entry": "dist/plugin.wasm",
+  "web_entry": "index.html",
+  "permissions": []
+}

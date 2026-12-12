@@ -1,0 +1,11 @@
+{
+  "name": "astrobox-v5-javascript-component-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package": "node build.mjs && astrobox-pack pack . --web web/index.html --out dist/javascript-component.abp"
+  },
+  "devDependencies": {
+    "@bytecodealliance/componentize-js": "0.25.0"
+  }
+}

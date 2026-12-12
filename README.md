@@ -1,8 +1,35 @@
 # AstroBox 插件模板（JavaScript）
 
-AstroBox **API Level 4** 的 JavaScript 插件模板。
+## API v5
 
-## 重要：需要打过补丁的 ComponentizeJS
+| 示例 | 运行方式 | 产物 |
+| --- | --- | --- |
+| [`examples/v5`](examples/v5) | AstroBox 内置 QuickJS-ng，包内包含 ES 模块和网页 | `dist/javascript.abp` |
+| [`examples/v5-component`](examples/v5-component) | ComponentizeJS 0.25.0 生成自带 SpiderMonkey 的 Wasm 组件 | `dist/javascript-component.abp` |
+
+两种方式都需要 Node.js 20.19+（20.x）或 22.12+。进入任一示例目录，执行以下命令安装本地 AstroBox v5 SDK 并打包。
+
+```sh
+npm install --no-save --package-lock=false --install-links /absolute/path/to/pluginsystem/sdk/v5
+npm run package
+```
+
+自带运行时的示例需要 `wit/` 中的 v5 定义。在模板仓根目录执行以下命令初始化或更新子模块。
+
+```sh
+git submodule update --init --recursive
+git submodule update --remote --checkout wit
+```
+
+开发中的 v5 WIT 可通过 `ASTROBOX_WIT_DIR` 指向本地目录。组件示例从实际 WIT 提取 Web 接口，通过同步导出完成 Echo 请求。这个入口适合可以立即完成的处理函数。示例关闭了组件运行时的 HTTP 和 fetch-event 内置导入。
+
+导入 `.abp` 后点击 **Send echo**，检查网页同时收到响应和 `echo.received` 事件。内置运行时示例可额外执行 `npm test`。
+
+## API v4 旧示例
+
+仓库根目录的 `src/plugin.js` 和 `scripts/build.mjs` 对应 API Level 4。
+
+### 补丁版 ComponentizeJS
 
 上游 ComponentizeJS 尚未实现 `async func`，而 Level 4 的接口全是 `async func`，
 直接用官方版本会报：

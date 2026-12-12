@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript component echo</title>
+  <style>
+    html, body, #plugin { height: 100%; }
+    body { margin: 0; }
+    .echo { max-width: 44rem; margin-inline: auto; padding: clamp(1rem, 4vw, 2rem); }
+    output { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div id="plugin"></div>
+  <template id="echo-page">
+    <div class="echo">
+      <button class="ab-v5-nav__button" data-variant="primary" id="send" type="button" disabled>Send echo</button>
+      <p>Response: <output id="response"></output></p>
+      <p>Event: <output id="event"></output></p>
+    </div>
+  </template>
+  <script type="module">
+    import { createRouter } from "@astrobox/plugin-v5/navigation";
+    import { mountNavigation } from "@astrobox/plugin-v5/navigation/dom";
+    import "@astrobox/plugin-v5/navigation.css";
+    import { connectAstroboxWeb } from "@astrobox/plugin-v5/web";
+
+    const web = connectAstroboxWeb();
+    const router = createRouter({ initialRoute: "echo", routes: { echo: { title: "JavaScript component echo" } } });
+    mountNavigation(document.getElementById("plugin"), router, {
+      web,
+      pages: {
+        echo({ container }) {
+          container.append(document.getElementById("echo-page").content.cloneNode(true));
+          const button = container.querySelector("#send");
+          const response = container.querySelector("#response");
+          const event = container.querySelector("#event");
+          const unsubscribe = web.on("echo.received", (payload) => {
+            event.textContent = JSON.stringify(payload);
+          });
+          web.ready.then(() => { button.disabled = false; }, (error) => { response.textContent = error.message; });
+          button.addEventListener("click", async () => {
+            try {
+              response.textContent = JSON.stringify(await web.request("echo", { text: "Hello" }));
+            } catch (error) {
+              response.textContent = error.message;
+            }
+          });
+          return unsubscribe;
+        },
+      },
+    });
+  </script>
+</body>
+</html>
